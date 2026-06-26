@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Asiatic Fire — PLS Prototype</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+  :root{
+    --orange:#d9481f;
+    --ink:#1a1a1a;
+    --muted:#6b6b6b;
+    --border:#e7e5e2;
+    --bg:#efeeec;
+    --green-bg:#e8f5ea;
+    --green-ink:#2e7d44;
+    --amber-bg:#fdf2e3;
+    --amber-ink:#b5790a;
+    --grey-bg:#f1f0ee;
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0;
+    font-family:'Inter',Arial,Helvetica,sans-serif;
+    background:var(--bg);
+    color:var(--ink);
+  }
+  .topbar{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:14px 24px;
+    background:#fff;
+    border-bottom:1px solid var(--border);
+  }
+  .topbar .brand{font-weight:700;font-size:15px;}
+  .topbar .brand span{color:var(--orange);}
+  .logout{
+    font-size:13px;color:var(--muted);text-decoration:none;
+    border:1px solid var(--border);padding:6px 12px;border-radius:8px;
+  }
+  .logout:hover{border-color:var(--orange);color:var(--orange);}
+
+  .wrap{
+    max-width:1300px;
+    margin:30px auto;
+    background:#fff;
+    border-radius:16px;
+    box-shadow:0 10px 40px rgba(0,0,0,0.08);
+    overflow:hidden;
+  }
+  .header{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:20px 28px 16px;
+    border-bottom:2px solid var(--orange);
+  }
+  .header-left{display:flex;align-items:center;gap:14px;}
+  .pill{
+    background:var(--orange);color:#fff;font-size:11px;font-weight:700;
+    padding:5px 10px;border-radius:6px;letter-spacing:.5px;
+  }
+  .so-id{font-size:20px;font-weight:700;}
+  .status{
+    font-size:12px;font-weight:600;color:var(--amber-ink);
+    background:var(--amber-bg);padding:5px 12px;border-radius:20px;
+  }
+  .status::before{content:"● ";}
+  .cancel{font-size:13px;color:var(--muted);cursor:pointer;}
+
+  .meta{
+    display:flex;gap:40px;padding:14px 28px;
+    border-bottom:1px solid var(--border);
+    font-size:13px;flex-wrap:wrap;
+  }
+  .meta div span.k{display:block;font-size:10px;color:var(--muted);letter-spacing:.5px;margin-bottom:3px;}
+  .meta div span.v{font-weight:600;}
+
+  .body{display:flex;}
+  .left{flex:1;padding:20px 28px;}
+  .right{
+    width:380px;border-left:1px solid var(--border);
+    padding:40px 28px;text-align:center;background:#fafaf9;
+  }
+
+  table{width:100%;border-collapse:collapse;font-size:13px;}
+  thead th{
+    text-align:left;font-size:10px;letter-spacing:.5px;color:var(--muted);
+    padding-bottom:10px;border-bottom:1px solid var(--border);font-weight:600;
+  }
+  thead th.num{text-align:right;}
+  tbody td{padding:14px 8px;border-bottom:1px solid var(--border);}
+  tbody td.num{text-align:right;}
+  tfoot td{padding:14px 8px;font-weight:700;}
+  .badge{
+    font-size:11px;font-weight:600;padding:4px 10px;border-radius:20px;
+  }
+  .badge.delivered{background:var(--green-bg);color:var(--green-ink);}
+  .badge.stock{background:var(--grey-bg);color:var(--muted);}
+
+  .check{
+    width:64px;height:64px;border-radius:50%;
+    background:var(--green-bg);color:var(--green-ink);
+    display:flex;align-items:center;justify-content:center;
+    font-size:30px;margin:0 auto 18px;
+  }
+  .right h2{font-size:17px;margin:0 0 12px;}
+  .right p{font-size:13px;color:var(--muted);line-height:1.6;margin-bottom:20px;}
+  .right p b{color:var(--ink);}
+  .note{
+    background:#fff;border:1px solid var(--border);border-radius:8px;
+    font-size:12px;color:var(--muted);padding:12px;margin-bottom:24px;
+  }
+  .done-btn{
+    background:var(--orange);color:#fff;border:none;
+    padding:12px 24px;border-radius:8px;font-size:14px;font-weight:600;
+    cursor:pointer;width:100%;
+  }
+  .done-btn:hover{background:#bf3c18;}
+</style>
+</head>
+<body>
+  <div class="topbar">
+    <div class="brand">Asiatic Fire <span>— PLS Prototype</span></div>
+    <a class="logout" href="/logout">Log out</a>
+  </div>
+
+  <div class="wrap">
+    <div class="header">
+      <div class="header-left">
+        <span class="pill">SALES ORDER</span>
+        <span class="so-id">SO-2026-0392</span>
+        <span class="status">Partially delivered</span>
+      </div>
+      <div class="cancel">✕ Cancel</div>
+    </div>
+
+    <div class="meta">
+      <div><span class="k">CUSTOMER</span><span class="v">Vopak Terminals — Jurong Island</span></div>
+      <div><span class="k">PROJECT</span><span class="v">AFFF-to-F3 foam transition — Tank Farm 2</span></div>
+      <div><span class="k">PO</span><span class="v">PO-43887</span></div>
+      <div><span class="k">DATE</span><span class="v">03 Jun 2026</span></div>
+    </div>
+
+    <div class="body">
+      <div class="left">
+        <table>
+          <thead>
+            <tr>
+              <th>ITEM</th>
+              <th class="num">ORD</th>
+              <th class="num">DLV</th>
+              <th class="num">REM</th>
+              <th class="num">STK</th>
+              <th>AVAIL.</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Fluorine-free foam concentrate (F3), 25L drum</td>
+              <td class="num">48</td><td class="num">48</td><td class="num">0</td><td class="num">30</td>
+              <td><span class="badge delivered">Delivered</span></td>
+            </tr>
+            <tr>
+              <td>Bladder tank proportioner, replacement</td>
+              <td class="num">2</td><td class="num">1</td><td class="num">1</td><td class="num">1</td>
+              <td><span class="badge stock">In stock</span></td>
+            </tr>
+            <tr>
+              <td>Foam chamber, vertical tank type</td>
+              <td class="num">6</td><td class="num">6</td><td class="num">0</td><td class="num">2</td>
+              <td><span class="badge delivered">Delivered</span></td>
+            </tr>
+            <tr>
+              <td>Fire monitor, manual, 2000 LPM</td>
+              <td class="num">3</td><td class="num">3</td><td class="num">0</td><td class="num">4</td>
+              <td><span class="badge delivered">Delivered</span></td>
+            </tr>
+          </tbody>
+          <tfoot>
+            <tr>
+              <td>Total</td>
+              <td class="num">59</td><td class="num">58</td><td class="num">1</td><td class="num">37</td>
+              <td></td>
+            </tr>
+          </tfoot>
+        </table>
+      </div>
+
+      <div class="right">
+        <div class="check">✓</div>
+        <h2>Delivery order DO-2026-0142 created.</h2>
+        <p><b>SO-2026-0392</b> is now <b>partially delivered</b>. See the updated lines on the left.</p>
+        <div class="note">In the real system this would post to Globe3 as the system of record.</div>
+        <button class="done-btn">Done — back to actions</button>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
